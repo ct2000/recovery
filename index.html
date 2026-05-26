@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6f8f7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Lee’s Rebuild" />
+  <title>Lee’s 28 Day Rebuild</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">28 day emotional reset</p>
+        <h1>Lee’s 28 Day Rebuild</h1>
+        <p class="sub">Log the small things. Rebuild steadiness one day at a time.</p>
+      </div>
+      <button id="installBtn" class="ghost hidden">Install</button>
+    </header>
+
+    <main>
+      <section class="card today-card">
+        <div class="row between wrap">
+          <div>
+            <p class="eyebrow" id="weekLabel">Week 1</p>
+            <h2 id="dayTitle">Day 1</h2>
+          </div>
+          <select id="daySelect" aria-label="Choose day"></select>
+        </div>
+        <p id="theme" class="theme"></p>
+        <p id="prompt" class="prompt"></p>
+      </section>
+
+      <section class="card">
+        <h2>Daily check-in</h2>
+        <label>Mood <span id="moodValue">5</span>/10</label>
+        <input id="mood" type="range" min="1" max="10" value="5" />
+
+        <label>Anxiety <span id="anxietyValue">5</span>/10</label>
+        <input id="anxiety" type="range" min="1" max="10" value="5" />
+
+        <label for="feeling">Biggest feeling today</label>
+        <input id="feeling" type="text" placeholder="e.g. sad, calmer, anxious, hopeful" />
+      </section>
+
+      <section class="card">
+        <h2>Core habits</h2>
+        <div id="habits" class="habits"></div>
+      </section>
+
+      <section class="card">
+        <h2>Reflection</h2>
+        <textarea id="notes" rows="7" placeholder="Write what happened, what helped, what you noticed, or what you’re proud of..."></textarea>
+        <div class="actions">
+          <button id="saveBtn">Save today</button>
+          <button id="clearBtn" class="secondary">Clear day</button>
+        </div>
+        <p id="saveStatus" class="status"></p>
+      </section>
+
+      <section class="card emergency">
+        <h2>Hard day reset</h2>
+        <p>When emotions spike: pause, breathe, don’t text immediately, move your body, write it here first.</p>
+        <button id="panicBtn" class="secondary">Open 90-second reset</button>
+        <div id="panicBox" class="panic hidden">
+          <p><strong>90-second reset</strong></p>
+          <ol>
+            <li>Put both feet on the floor.</li>
+            <li>Breathe in for 4, out for 6. Repeat five times.</li>
+            <li>Name the feeling: “This is grief/anxiety/shame.”</li>
+            <li>Ask: “What is the next kind thing I can do?”</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Progress</h2>
+        <div id="progressGrid" class="progress-grid"></div>
+        <button id="exportBtn" class="secondary full">Export my logs</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
